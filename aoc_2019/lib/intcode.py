@@ -18,6 +18,9 @@ class Process:
     def add_input(self, value: int):
         self.input.append(value)
 
+    def get_output(self, index=-1) -> int:
+        return self.output.pop(index)
+
     def run_until_output(self):
         while True:
             value = self.intcode[self.instruction_ptr]

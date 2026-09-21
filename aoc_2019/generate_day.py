@@ -52,10 +52,6 @@ if __name__ == "__main__":
     print(f"Created file: {input_part_2}")
 
     print(f"\nDay {day_str} structure generated successfully!")
-    print("Next steps:")
-    print("  1. Add your input to input_part_1.txt and input_part_2.txt")
-    print(f"  2. Implement part_one() and part_two() in day_{day_str}.py")
-    print(f"  3. Run with: cd day_{day_str} && uv run day_{day_str}.py")
 
 
 if __name__ == "__main__":
