@@ -14,6 +14,7 @@ class Process:
             self.input = deque()
         self.output = []
         self.relative_base = 0
+        self.waiting_for_input = False
 
     def add_input(self, value: int):
         self.input.append(value)
@@ -36,6 +37,51 @@ class Process:
                     self.op_mul(parameter_mode_a, parameter_mode_b, parameter_mode_c)
                 case 3:
                     self.op_input(parameter_mode_a)
+                case 4:
+                    self.op_output(parameter_mode_a)
+                    break
+                case 5:
+                    self.op_jump_if_true(parameter_mode_a, parameter_mode_b)
+                case 6:
+                    self.op_jump_if_false(parameter_mode_a, parameter_mode_b)
+                case 7:
+                    self.op_less_than(
+                        parameter_mode_a, parameter_mode_b, parameter_mode_c
+                    )
+                case 8:
+                    self.op_equals(parameter_mode_a, parameter_mode_b, parameter_mode_c)
+                case 9:
+                    self.op_adjust_relative_base(parameter_mode_a)
+                case 99:  # Break
+                    self.exited = True
+                    break
+                case _:
+                    raise ValueError(f"Invalid opcode: {instruction}")
+
+    def run_until_interaction(self):
+        while True:
+            value = self.intcode[self.instruction_ptr]
+            parameter_mode_a = value // 100 % 10
+            parameter_mode_b = value // 1000 % 10
+            parameter_mode_c = value // 10_000 % 10
+            instruction = value % 100
+
+            match instruction:
+                case 1:
+                    self.op_add(parameter_mode_a, parameter_mode_b, parameter_mode_c)
+                case 2:
+                    self.op_mul(parameter_mode_a, parameter_mode_b, parameter_mode_c)
+                case 3:
+                    if not self.input:
+                        if self.waiting_for_input:
+                            raise RuntimeError(
+                                "Already waiting for an input but none provided"
+                            )
+                        self.waiting_for_input = True
+                        break
+                    else:
+                        self.waiting_for_input = False
+                        self.op_input(parameter_mode_a)
                 case 4:
                     self.op_output(parameter_mode_a)
                     break
