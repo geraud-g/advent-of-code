@@ -15,6 +15,9 @@
 .vscode/
 *.code-workspace
 
+# Zed
+.zed/
+
 # Python
 __pycache__/
 *.py[cod]
