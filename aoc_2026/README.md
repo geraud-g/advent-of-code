@@ -1,0 +1,31 @@
+# Advent of Code 2026
+
+This repository contains my solutions for [Advent of Code 2026](https://adventofcode.com/2026) implemented in Python.
+
+Each solution resides in its respective directory.
+
+| Day    | Part 1 | Part 2 | Link             |
+|--------|:------:|:------:|------------------|
+| Day 01 |   ⭐    |   ⭐    | [Day 01](day_01) |
+| Day 02 |        |        | [Day 02](day_02) |
+| Day 03 |        |        | [Day 03](day_03) |
+| Day 04 |        |        | [Day 04](day_04) |
+| Day 05 |        |        | [Day 05](day_05) |
+| Day 06 |        |        | [Day 06](day_06) |
+| Day 07 |        |        | [Day 07](day_07) |
+| Day 08 |        |        | [Day 08](day_08) |
+| Day 09 |        |        | [Day 09](day_09) |
+| Day 10 |        |        | [Day 10](day_10) |
+| Day 11 |        |        | [Day 11](day_11) |
+| Day 12 |        |        | [Day 12](day_12) |
+
+
+## Running the Code
+
+To run a specific day's code, such as day 01, you can cd in the desired directory and run the file:
+
+``` bash
+uv run day_01.py
+```
+
+Modify the command to match the desired day.
