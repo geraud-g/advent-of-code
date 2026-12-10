@@ -114,6 +114,32 @@ def solve_grid(grid: Grid, y: int, x: int) -> None:
             solve_grid(grid, dy, dx)
 
 
+def is_closed_loop(grid: Grid) -> bool:
+    start_y, start_x = 1, 1
+    visited = set()
+    raise NotImplementedError
+
+
+def solve_grid_full(grid: Grid) -> bool:
+    for y in range(len(grid)):
+        for x in range(len(grid[0])):
+            tile_value = grid[y][x]
+            if tile_value == Tile.DAMAGED:
+                for possible_value in Tile.possible_values():
+                    if is_valid_value(grid, y, x, possible_value):
+                        grid[y][x] = possible_value
+                        # for dy, dx in get_surounding_coords(y, x):
+                        solved = solve_grid_full(grid)
+                        if solved:
+                            return True
+                        else:
+                            grid[y][x] = tile_value
+                if grid[y][x] == Tile.DAMAGED:
+                    return False
+
+    return is_closed_loop(grid)
+
+
 def get_score(grid: Grid) -> int:
     score = 0
     scores = {
@@ -142,7 +168,8 @@ def part_one(grid: Grid) -> int:
 
 
 def part_two(grid: Grid) -> int:
-    return -1
+    solve_grid_full(grid)
+    return get_score(grid)
 
 
 def parse_input(filename: str) -> Grid:
