@@ -13,11 +13,11 @@ def generate_day(day: int):
 
     # Create Python file
     python_file = day_dir / f"day_{day_str}.py"
-    python_template = """def part_one(data):
+    python_template = """def part_one(data) -> int:
     pass
 
 
-def part_two(data):
+def part_two(data) -> int:
     pass
 
 
@@ -26,7 +26,7 @@ def parse_input(filename: str):
         return f.read().strip()
 
 
-def main():
+def main() -> None:
     data = parse_input("input_part_1.txt")
     result_1 = part_one(data)
     print(f"Result part 1: {result_1}")
